@@ -30,7 +30,7 @@ links:
 # and <a href="https://...">links</a>.
 about:
   - >
-    <span class="mm">မင်္ဂလာပါ</span> (Mingalarpar)! I am San Htet Aung <span class="mm">(စံထက်အောင်)</span>. I am a Ph.D. student in
+    <span class="mm">မင်္ဂလာပါ</span> (Mingalarpar, “hi”)! I am San Htet Aung <span class="mm">(စံထက်အောင်)</span>. I am a Ph.D. student in
     Electrical Engineering at <b>UNIST</b> (Ulsan National Institute of Science and Technology),
     in the <a href="https://iccl.unist.ac.kr/">Intelligent Computing and Codesign Lab (ICCL)</a>,
     advised by <a href="https://iccl.unist.ac.kr/~jlee/">Prof. Jongeun Lee</a>.
@@ -177,7 +177,7 @@ blog:
 # ---------------- fun mode ----------------
 fun:
   # Greeting shown at the top of the fun tab.
-  greeting: <span class="mm">မင်္ဂလာပါ</span> (Mingalarpar)! This is the non-research side of me.
+  greeting: <span class="mm">မင်္ဂလာပါ</span> (Mingalarpar, “hi”)! This is the non-research side of me.
 
   # Short introductions shown under the Games and Music headings.
   games_intro: I play games to unwind, mostly strategy games and RPGs.
