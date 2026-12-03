@@ -215,3 +215,4 @@ section { scroll-margin-top: 1rem; }
 @keyframes blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 @media (min-width: 62rem) { .layout .content { grid-column: 2; } }
+.face { white-space: pre-wrap; }

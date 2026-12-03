@@ -74,7 +74,7 @@ experience:
 
 # type decides which filter button the paper appears under.
 # links: any number of label + url pairs.
-# For papers under review, give only a "topic" (no title, no authors).
+# For papers under review, give only a "topic" (no title, no authors) and a short "note".
 publications:
   - type: Conference
     title: "Precast: Pre-Instantiation Reasoning for Hardware–Mapping Co-Exploration of DNN Accelerators"
@@ -101,10 +101,13 @@ publications:
         url: https://ieeexplore.ieee.org/document/11651922
   - type: Under review
     topic: Accelerating dual-sparse spiking neural networks
+    note: "(-人-)  praying for kind reviewers"
   - type: Under review
     topic: Quantization formats for diffusion models
+    note: "(>人<)  please accept"
   - type: Under review
     topic: Training-free hybridization of ANNs and SNNs
+    note: "m(_ _)m  bowing to the reviewers"
 
 teaching:
   - when: 2025.09 – 2026.01
