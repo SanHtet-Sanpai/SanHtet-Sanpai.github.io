@@ -95,7 +95,7 @@ publications:
     image: ""
     links:
       - label: Paper (IEEE Xplore)
-        url: https://ieeexplore.ieee.org/document/11651922/
+        url: https://ieeexplore.ieee.org/document/11420429
   - type: Workshop
     title: "FlowSpec: A Flexible and Scalable Simulation Framework for Coarse-Grained Spatial Architectures"
     authors: Y. Kim, H. Kim, E. Cho, S. Aung, J. Lee
@@ -104,7 +104,7 @@ publications:
     image: ""
     links:
       - label: Paper (IEEE Xplore)
-        url: https://ieeexplore.ieee.org/document/11420429
+        url: https://ieeexplore.ieee.org/document/11651922
   - type: Under review
     topic: Accelerating dual-sparse spiking neural networks
   - type: Under review
