@@ -27,6 +27,23 @@ const playlistEmbed = spotify.playlist
 const journey = fun.journey ?? [];
 const map = journey.length ? buildJourneyMap(journey) : null;
 const kindLabel = { lived: 'Lived', visited: 'Visited' };
+const academicNav = [
+  ['about', 'About'],
+  news.length && ['news', 'News'],
+  ['education', 'Education'],
+  ['experience', 'Experience'],
+  ['publications', 'Publications'],
+  teaching.length && ['teaching', 'Teaching'],
+  service.length && ['services', 'Services'],
+  honors.length && ['honors', 'Honors'],
+  skills.length && ['skills', 'Skills'],
+  rejections.length && ['rejections', 'Rejections'],
+].filter(Boolean);
+const funNav = [
+  games.length && ['games-section', 'Games'],
+  (playlistEmbed || spotify.profile) && ['music', 'Music'],
+  map && ['journey', 'Journey'],
+].filter(Boolean);
 const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 ---
 <!doctype html>
@@ -61,7 +78,12 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         </div>
       </header>
 
-      <div class="gutter">
+      <div class="gutter layout">
+        <nav class="toc" aria-label="Sections">
+          <ul class="hi">{academicNav.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+          <ul class="lo">{funNav.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+        </nav>
+        <div class="content">
         <!-- ================= academic mode ================= -->
         <main class="hi">
           <section id="about">
@@ -204,7 +226,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         <!-- ================= fun mode ================= -->
         <main class="lo">
           {games.length > 0 && (
-            <section>
+            <section id="games-section">
               <h2>Games</h2>
               <div class="filters" role="group" aria-label="Filter games by status" data-target="games">
                 <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -228,7 +250,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
           )}
 
           {(playlistEmbed || spotify.profile) && (
-            <section>
+            <section id="music">
               <h2>Music</h2>
               {playlistEmbed && (
                 <iframe class="spotify" src={playlistEmbed} title="Spotify playlist" loading="lazy"
@@ -243,7 +265,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
           )}
 
           {map && (
-            <section>
+            <section id="journey">
               <h2>Journey</h2>
               <div class="journey">
                 <svg class="map" viewBox={`0 0 ${map.width} ${map.height}`} role="img"
@@ -267,6 +289,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             </section>
           )}
         </main>
+        </div>
       </div>
 
       <footer>
@@ -308,6 +331,21 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             });
           });
         });
+
+        // Highlight the section being read in the side navigation.
+        var tocLinks = document.querySelectorAll('.toc a');
+        function spy() {
+          var current = null;
+          tocLinks.forEach(function (a) {
+            var sec = document.getElementById(a.getAttribute('href').slice(1));
+            if (sec && sec.offsetParent !== null && sec.getBoundingClientRect().top <= 140) current = a;
+          });
+          tocLinks.forEach(function (a) { a.classList.toggle('on', a === current); });
+        }
+        window.addEventListener('scroll', spy, { passive: true });
+        bAcademic.addEventListener('click', spy);
+        bFun.addEventListener('click', spy);
+        spy();
       })();
     </script>
   </body>
