@@ -250,3 +250,17 @@ section { scroll-margin-top: 1rem; }
 /* light / dark switch */
 .mode .theme { margin-left: .5rem; min-width: 1.6em; text-align: center; font-size: 1.25em; line-height: 1; font-family: system-ui, "Segoe UI Symbol", "Apple Symbols", sans-serif; }
 :root[data-bits="8"] .mode .theme { padding: 0 .35rem; }
+
+/* back-to-top arrow */
+.totop {
+  position: fixed; z-index: 5;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 600 1.15rem/1 system-ui, sans-serif;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--rule); cursor: pointer;
+}
+.totop:hover { border-color: var(--sky); color: var(--accent); }
+:root[data-bits="8"] .totop { border-radius: 0; border: 2px solid var(--sky); box-shadow: 3px 3px 0 var(--rule); }
+:root[data-bits="8"] .totop:hover { background: var(--sky); color: var(--on-sky); }
+.totop[hidden] { display: none; }
