@@ -73,7 +73,6 @@ experience:
     where: <a href="https://skyechip.com/">SkyeChip</a>, Bayan Lepas (Penang), Malaysia
 
 # type decides which filter button the paper appears under.
-# image: a figure from the paper, e.g. papers/flowq.png (file goes in public/papers/).
 # links: any number of label + url pairs.
 # For papers under review, give only a "topic" (no title, no authors).
 publications:
@@ -83,14 +82,12 @@ publications:
     venue: DATE 2027
     year: 2027
     note: to appear
-    image: ""
     links: []
   - type: Conference
     title: "FlowQ: Fixed-Point Low-Precision Post-Training Quantization Framework for Efficient and Accurate SNN Inference"
     authors: F. Asim, S. Aung, J. Lee
     venue: ASP-DAC 2026
     year: 2026
-    image: ""
     links:
       - label: Paper (IEEE Xplore)
         url: https://ieeexplore.ieee.org/document/11420429
@@ -99,7 +96,6 @@ publications:
     authors: Y. Kim, H. Kim, E. Cho, S. Aung, J. Lee
     venue: CGRA4HPCA 2026
     year: 2026
-    image: ""
     links:
       - label: Paper (IEEE Xplore)
         url: https://ieeexplore.ieee.org/document/11651922

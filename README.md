@@ -16,7 +16,6 @@ Common edits:
 | I want to… | Do this |
 |---|---|
 | Add a paper | Copy an entry under `publications`, change the fields |
-| Add a paper figure | Upload the image to `public/papers/`, set `image: papers/name.png` |
 | Add news | Add a `date` + `text` pair at the top of `news` |
 | Add a rejection | Raise the `count` for that venue under `rejections` (the total adds itself up) |
 | Add my photo | Upload it to `public/`, set `profile.photo: photo.jpg` |

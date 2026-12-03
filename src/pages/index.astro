@@ -154,14 +154,12 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             <ul class="pubs" id="pubs">
               {publications.map((p) => (
                 <li data-type={p.type}>
-                  {p.image
-                    ? <div class="thumb has-img"><img src={asset(p.image)} alt="" loading="lazy" /></div>
-                    : <div class="thumb">{p.venue ?? p.type}</div>}
+                  <div class="pv">{p.venue ?? p.type}{p.note && <small>{p.note}</small>}</div>
                   {p.title ? (
                     <div>
                       <div class="t">{p.title}</div>
                       <div set:html={boldMe(p.authors)} />
-                      <div class="m"><i>{p.venue}</i> · {p.year} · {p.type}{p.note && ` · ${p.note}`}</div>
+                      <div class="m">{p.type}</div>
                       {(p.links ?? []).length > 0 && (
                         <div class="l">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</div>
                       )}
@@ -169,7 +167,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                   ) : (
                     <div>
                       <div class="t">{p.topic}</div>
-                      <div class="m">Manuscript under review · title withheld</div>
+                      <div class="m">Title withheld</div>
                     </div>
                   )}
                 </li>
