@@ -26,7 +26,7 @@ const playlistEmbed = spotify.playlist
   : null;
 const journey = fun.journey ?? [];
 const map = journey.length ? buildJourneyMap(journey) : null;
-const kindLabel = { lived: 'Lived', visited: 'Visited' };
+const kindLabel = { living: 'Living', lived: 'Lived', visited: 'Visited' };
 const academicNav = [
   ['about', 'About'],
   news.length && ['news', 'News'],
@@ -273,6 +273,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                   <path class="land" d={map.paths.land} />
                   <path class="visited" d={map.paths.visited} />
                   <path class="lived" d={map.paths.lived} />
+                  <path class="living" d={map.paths.living} />
                 </svg>
                 <ul class="places">
                   {journey.map((p) => (

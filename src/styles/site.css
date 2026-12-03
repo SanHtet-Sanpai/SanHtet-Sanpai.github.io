@@ -177,12 +177,14 @@ footer .gutter { padding-block: 1rem 2rem; font-size: .75rem; color: var(--muted
 .map .land { fill: var(--rule); }
 .map .visited { fill: var(--fg); }
 .map .lived { fill: var(--accent); }
+.map .living { fill: var(--good); }
 .places { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
 .places li { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; align-items: start; }
 .places .name { display: block; line-height: 1.15; }
 .places .gnote { display: block; color: var(--muted); font-size: 1rem; line-height: 1.2; }
 .sw { width: .8rem; height: .8rem; margin-top: .25rem; background: var(--rule); }
 .sw.lived { background: var(--accent); }
+.sw.living { background: var(--good); }
 .sw.visited { background: var(--fg); }
 @media (max-width: 36rem) { .journey { grid-template-columns: minmax(0, 1fr); } .map { max-width: 15rem; } }
 
