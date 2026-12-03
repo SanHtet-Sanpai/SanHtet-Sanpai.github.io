@@ -98,6 +98,9 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         var h = location.hash.slice(1);
         var m = (h === 'fun' || h === 'blog' || h === 'academic') ? h : localStorage.getItem('mode');
         if (m === 'fun') document.documentElement.setAttribute('data-bits', '8');
+        // Light or dark: the visitor's own choice if they made one; otherwise academic and blog are light, fun is dark.
+        var t = localStorage.getItem('theme');
+        document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : (m === 'fun' ? 'dark' : 'light'));
         if (m === 'blog') document.documentElement.setAttribute('data-view', 'blog');
       } catch (e) {}
     </script>
@@ -114,6 +117,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             <button type="button" id="mode-academic" aria-pressed="true">academic</button>
             <button type="button" id="mode-fun" aria-pressed="false">fun</button>
             <button type="button" id="mode-blog" aria-pressed="false">blog</button>
+            <button type="button" id="theme" class="theme" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button>
           </div>
         </div>
       </header>
@@ -384,13 +388,37 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // view is 'academic', 'fun' or 'blog'
+        var bTheme = document.getElementById('theme');
+        var currentView = 'academic';
+        function storedTheme() {
+          try { var t = localStorage.getItem('theme'); return (t === 'light' || t === 'dark') ? t : null; } catch (e) { return null; }
+        }
+        // The visitor's choice applies to every tab; with no choice, academic and blog are light and fun is dark.
+        function applyTheme() {
+          var t = storedTheme() || (currentView === 'fun' ? 'dark' : 'light');
+          root.setAttribute('data-theme', t);
+          var next = t === 'dark' ? 'light' : 'dark';
+          bTheme.textContent = t === 'dark' ? '☀' : '☾';
+          bTheme.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+          bTheme.setAttribute('title', 'Switch to ' + next + ' mode');
+        }
+        bTheme.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          root.setAttribute('data-theme', next);
+          applyTheme();
+          if (!storedTheme()) { root.setAttribute('data-theme', next); bTheme.textContent = next === 'dark' ? '☀' : '☾'; }
+        });
+
         function setMode(view, animate) {
+          currentView = view;
           if (view === 'fun') root.setAttribute('data-bits', '8'); else root.removeAttribute('data-bits');
           if (view === 'blog') root.setAttribute('data-view', 'blog'); else root.removeAttribute('data-view');
           bAcademic.setAttribute('aria-pressed', view === 'academic' ? 'true' : 'false');
           bFun.setAttribute('aria-pressed', view === 'fun' ? 'true' : 'false');
           bBlog.setAttribute('aria-pressed', view === 'blog' ? 'true' : 'false');
           try { localStorage.setItem('mode', view); } catch (e) {}
+          applyTheme();
           if (animate && !reduce) { page.classList.remove('q'); void page.offsetWidth; page.classList.add('q'); }
           if (animate) window.scrollTo(0, 0);
         }
