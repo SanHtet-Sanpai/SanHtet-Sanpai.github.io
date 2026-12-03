@@ -93,17 +93,18 @@ publications:
     venue: ASP-DAC 2026
     year: 2026
     image: ""
-    links: []
-    # links:
-    #   - label: Paper (PDF)
-    #     url: https://...
+    links:
+      - label: Paper (IEEE Xplore)
+        url: https://ieeexplore.ieee.org/document/11651922/
   - type: Workshop
     title: "FlowSpec: A Flexible and Scalable Simulation Framework for Coarse-Grained Spatial Architectures"
     authors: Y. Kim, H. Kim, E. Cho, S. Aung, J. Lee
     venue: CGRA4HPCA 2026
     year: 2026
     image: ""
-    links: []
+    links:
+      - label: Paper (IEEE Xplore)
+        url: https://ieeexplore.ieee.org/document/11420429
   - type: Under review
     topic: Accelerating dual-sparse spiking neural networks
   - type: Under review
