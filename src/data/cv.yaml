@@ -212,7 +212,8 @@ fun:
     - name: "Sekiro: Shadows Die Twice"
       status: plan
       image: games/sekiro.svg
-  # Favourite TV shows. image works the same way as for games (files go in public/shows/).
+  # Favourite shows and films. image works the same way as for games (files go in public/shows/).
+  # url (optional) turns the name into a link.
   shows_intro: Just a few of my favourites.
   shows:
     - name: One Piece
@@ -229,6 +230,11 @@ fun:
       image: shows/arcane.svg
     - name: "Cyberpunk: Edgerunners"
       image: shows/edgerunners.svg
+    - name: The Tale of the Princess Kaguya
+      image: shows/princess-kaguya.svg
+      url: https://www.imdb.com/title/tt2576852/
+    - name: Only Yesterday
+      image: shows/only-yesterday.svg
 
   spotify:
     profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp

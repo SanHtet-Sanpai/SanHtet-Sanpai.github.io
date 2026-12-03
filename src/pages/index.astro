@@ -45,7 +45,7 @@ const academicNav = [
 ].filter(Boolean);
 const funNav = [
   games.length && ['games-section', 'Games'],
-  shows.length && ['shows', 'TV Shows'],
+  shows.length && ['shows', 'Shows & Films'],
   (playlistEmbed || spotify.profile) && ['music', 'Music'],
   map && ['journey', 'Journey'],
 ].filter(Boolean);
@@ -259,7 +259,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
 
           {shows.length > 0 && (
             <section id="shows">
-              <h2>TV Shows</h2>
+              <h2>Shows &amp; Films</h2>
               {fun.shows_intro && <p>{fun.shows_intro}</p>}
               <ul class="games">
                 {shows.map((s) => (
@@ -268,7 +268,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                       {s.image ? <img src={asset(s.image)} alt="" loading="lazy" /> : initials(s.name)}
                     </div>
                     <div class="info">
-                      <span class="name">{s.name}</span>
+                      <span class="name">{s.url ? <a href={s.url}>{s.name}</a> : s.name}</span>
                       {s.note && <span class="gnote">{s.note}</span>}
                     </div>
                   </li>
