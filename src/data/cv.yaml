@@ -70,7 +70,7 @@ experience:
     where: ICCL, UNIST, Ulsan, Republic of Korea
   - when: 2022.01 – 2022.08
     what: Physical Design Intern
-    where: SkyeChip, Bayan Lepas (Penang), Malaysia
+    where: <a href="https://skyechip.com/">SkyeChip</a>, Bayan Lepas (Penang), Malaysia
 
 # type decides which filter button the paper appears under.
 # image: a figure from the paper, e.g. papers/flowq.png (file goes in public/papers/).
