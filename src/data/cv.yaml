@@ -127,9 +127,9 @@ honors:
   - when: 2018 – 2023
     text: PETRONAS Education Sponsorship Program Scholarship
   - when: "2017"
-    text: <b>National 1st Runner-Up and Myanmar Representative</b>, ASEAN Data Science Explorer
+    text: National 1st Runner-Up and Myanmar Representative, ASEAN Data Science Explorer
   - when: "2014"
-    text: <b>National Winner</b>, Samsung Scholarship Quiz Program
+    text: National Winner, Samsung Scholarship Quiz Program
 
 skills:
   - group: Programming
