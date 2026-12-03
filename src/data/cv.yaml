@@ -58,13 +58,10 @@ education:
     what: M.Sc. in Electrical Engineering
     where: UNIST, Ulsan, Republic of Korea
     notes:
-      - "Thesis: <i>AQUA: Preserving Fine-Grained Structured Sparsity under Low-bit Quantization for Neural Networks</i>"
-      - "Advisor: Prof. Jongeun Lee · CGPA 3.93/4.3"
+      - "Advisor: Prof. Jongeun Lee"
   - when: 2019.09 – 2023.10
     what: B.Eng. (Hons.) in Electrical and Electronics Engineering
     where: Universiti Teknologi PETRONAS, Seri Iskandar, Malaysia
-    notes:
-      - CGPA 3.59/4.0
 
 experience:
   - when: 2024.09 – present
