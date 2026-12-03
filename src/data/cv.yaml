@@ -172,6 +172,27 @@ fun:
     - name: "Clair Obscur: Expedition 33"
       status: played
       image: ""
+    - name: God of War III
+      status: played
+      image: ""
+    - name: God of War (2018)
+      status: played
+      image: ""
+    - name: Gris
+      status: played
+      image: ""
+    - name: Undertale
+      status: played
+      image: ""
+    - name: Valorant
+      status: played
+      image: ""
+    - name: Civilization V
+      status: played
+      image: ""
+    - name: Civilization VI
+      status: played
+      image: ""
   spotify:
     profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp
     playlist: ""   # paste a playlist link here to show a player, e.g. https://open.spotify.com/playlist/...
