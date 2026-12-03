@@ -41,12 +41,12 @@ about:
     exploring energy-efficient computation through algorithm–architecture co-design.
 
 news:
+  - date: "2026.11"
+    text: One paper was accepted to <b>DATE 2027</b>.
   - date: "2026.09"
     text: Started my Ph.D. at UNIST.
   - date: "2026.08"
     text: Completed my M.Sc. at UNIST.
-  - date: "2026"
-    text: One paper was accepted to <b>DATE 2027</b>.
 
 education:
   - when: 2026.09 – present
