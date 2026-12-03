@@ -213,7 +213,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             <section id="rejections">
               <h2>Rejections</h2>
               <div class="rej">
-                <span class="n">{totalRejections}</span>
+                <span class="total"><span class="n">{totalRejections}</span> total</span>
                 <ul class="tally">
                   {rejections.map((r) => <li>{r.venue} <i>{'|'.repeat(r.count)}</i></li>)}
                 </ul>

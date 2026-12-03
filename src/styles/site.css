@@ -120,6 +120,7 @@ li:last-child { margin-bottom: 0; }
 
 /* rejection counter */
 .rej { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; }
+.rej .total { display: inline-flex; align-items: baseline; gap: .5rem; padding-right: 1.5rem; border-right: 1px solid var(--rule); color: var(--muted); }
 .rej .n { font-size: 2.4rem; font-weight: 600; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .tally { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
 .tally li { margin: 0; }
