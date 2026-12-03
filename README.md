@@ -26,12 +26,18 @@ Common edits:
 | Add a place to the map | Add a `- country: ...` entry under `fun.journey` with `kind: home`, `current` or `visited` |
 | Show a Spotify player | Paste a playlist link into `fun.spotify.playlist` |
 
+## Linking to a tab
+
+Add `#fun`, `#blog` or `#academic` to the address to open that tab directly, for example
+`https://sanhtet-sanpai.github.io/#fun`. A section link such as `#publications` also works.
+
 ## Where things are
 
 - `src/data/cv.yaml`: all content
 - `src/pages/index.astro`: the page layout
 - `src/styles/site.css`: colours and fonts for both modes
-- `public/`: images, PDFs and other files
+- `public/`: images, PDFs and other files (`og.png` is the picture shown when the link is shared)
+- `src/pages/404.astro`: the page shown for a wrong address
 - `.github/workflows/deploy.yml`: builds and publishes the site on every push to `main`
 
 ## Running it on your own computer (optional)

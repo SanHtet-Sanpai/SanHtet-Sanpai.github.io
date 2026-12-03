@@ -17,14 +17,22 @@ profile:
   photo: ""                   # e.g. photo.jpg (put the file in the public/ folder)
   email: sanhtet@unist.ac.kr
   cv: ""                      # e.g. cv.pdf (put the file in the public/ folder)
+  # One sentence shown by search engines and in link previews.
+  description: >
+    Ph.D. student in Electrical Engineering at UNIST, working on computer architecture and
+    machine learning: spiking neural networks, neuromorphic computing and AI accelerators.
 
 links:
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=Owkep74AAAAJ
+  - label: ORCID
+    url: https://orcid.org/0009-0008-9782-6410
+  - label: DBLP
+    url: https://dblp.org/pid/430/5364.html
   - label: LinkedIn
     url: https://linkedin.com/in/san-htet-aung-856b7515a
   - label: GitHub
     url: https://github.com/SanHtet-Sanpai
-  # - label: Google Scholar
-  #   url: https://scholar.google.com/...
 
 # Each item is one paragraph. You may use <b>bold</b>, <mark>highlight</mark>
 # and <a href="https://...">links</a>.

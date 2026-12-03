@@ -50,6 +50,21 @@ const funNav = [
   map && ['journey', 'Journey'],
 ].filter(Boolean);
 const frames = (v) => (Array.isArray(v) ? v : [v]);
+// Absolute addresses for search engines and link previews.
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const description = (profile.description ?? '').trim();
+const pageTitle = `${profile.name} (${profile.burmese})`;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.burmese,
+  url: siteUrl,
+  email: `mailto:${profile.email}`,
+  jobTitle: 'Ph.D. Student',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Ulsan National Institute of Science and Technology (UNIST)' },
+  sameAs: links.map((l) => l.url),
+};
 const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 ---
 <!doctype html>
@@ -58,15 +73,30 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{profile.name}</title>
-    <meta name="description" content={`${profile.name}: Ph.D. student in Electrical Engineering at UNIST.`} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={siteUrl} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={new URL('og.png', siteUrl).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('og.png', siteUrl).href} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
     <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Padauk:wght@400;700&family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap" />
     <script is:inline>
-      // Apply the remembered mode before the page paints.
+      // Apply the tab named in the address (#fun, #blog, #academic), else the remembered one, before the page paints.
       try {
-        var m = localStorage.getItem('mode');
+        var h = location.hash.slice(1);
+        var m = (h === 'fun' || h === 'blog' || h === 'academic') ? h : localStorage.getItem('mode');
         if (m === 'fun') document.documentElement.setAttribute('data-bits', '8');
         if (m === 'blog') document.documentElement.setAttribute('data-view', 'blog');
       } catch (e) {}
@@ -364,10 +394,32 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
           if (animate && !reduce) { page.classList.remove('q'); void page.offsetWidth; page.classList.add('q'); }
           if (animate) window.scrollTo(0, 0);
         }
-        bAcademic.addEventListener('click', function () { setMode('academic', true); });
-        bFun.addEventListener('click', function () { setMode('fun', true); });
-        bBlog.addEventListener('click', function () { setMode('blog', true); });
-        setMode(root.getAttribute('data-bits') === '8' ? 'fun' : root.getAttribute('data-view') === 'blog' ? 'blog' : 'academic', false);
+        // A tab can be linked to directly: /#fun, /#blog, /#academic. A section link (/#publications, /#games-section)
+        // opens the tab that section lives in.
+        function viewForHash() {
+          var h = location.hash.slice(1);
+          if (h === 'fun' || h === 'blog' || h === 'academic') return h;
+          var el = h && document.getElementById(h);
+          if (!el) return null;
+          return el.closest('main.lo') ? 'fun' : el.closest('main.blogv') ? 'blog' : 'academic';
+        }
+        function pick(view) {
+          setMode(view, true);
+          try { history.replaceState(null, '', '#' + view); } catch (e) {}
+        }
+        bAcademic.addEventListener('click', function () { pick('academic'); });
+        bFun.addEventListener('click', function () { pick('fun'); });
+        bBlog.addEventListener('click', function () { pick('blog'); });
+        setMode(viewForHash() || (root.getAttribute('data-bits') === '8' ? 'fun' : root.getAttribute('data-view') === 'blog' ? 'blog' : 'academic'), false);
+        function showHashTarget() {
+          var el = document.getElementById(location.hash.slice(1));
+          if (el) el.scrollIntoView();
+        }
+        showHashTarget();
+        window.addEventListener('hashchange', function () {
+          var v = viewForHash();
+          if (v) { setMode(v, false); showHashTarget(); }
+        });
 
         // Text faces with several frames: flip through them (slower when reduced motion is on).
         document.querySelectorAll('[data-frames]').forEach(function (el, n) {
