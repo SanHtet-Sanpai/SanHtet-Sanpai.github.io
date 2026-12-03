@@ -1,14 +1,15 @@
 /* Layout: one plain column in CV order under a name bar.
    Academic mode is a monospace CV page; fun mode is a pixel-font page with a games gallery and music. */
-/* Academic mode: white with sky blue. */
+/* Light mode uses the same warm off-white on every tab; dark mode uses the same black.
+   Academic and blog add sky blue; fun adds gold and pixel fonts. */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --fg: #14202b;
-  --muted: #5c6b78;
-  --rule: #d6e4ee;
-  --surface: #eff7fd;
-  --accent: #0473b3;      /* link and number colour: a deeper sky blue that stays readable on white */
+  --bg: #fffdf5;
+  --fg: #16202a;
+  --muted: #5f6a73;
+  --rule: #dfe3dc;
+  --surface: #f6f3e6;
+  --accent: #0473b3;      /* link and number colour: a deeper sky blue that stays readable on a light page */
   --sky: #38bdf8;         /* the sky blue itself, for fills and markers */
   --on-sky: #0b2233;      /* text placed on a sky fill */
   --mark: #cdeeff;
@@ -18,14 +19,14 @@
   --font-name: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-mm: "Padauk", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
 }
-/* Academic mode, dark: deep navy with sky blue. */
+/* Academic and blog, dark: black with sky blue. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1620;
-  --fg: #e3e9f0;
-  --muted: #93a1b0;
-  --rule: #24303d;
-  --surface: #162030;
+  --bg: #0b0b0c;
+  --fg: #e8eaed;
+  --muted: #9aa3ad;
+  --rule: #2a2d31;
+  --surface: #161719;
   --accent: #7cc7f5;
   --sky: #38bdf8;
   --on-sky: #06202f;
