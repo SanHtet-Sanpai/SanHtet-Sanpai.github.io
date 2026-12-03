@@ -154,45 +154,46 @@ rejections:
 # ---------------- fun mode ----------------
 fun:
   # status is one of: playing, played, plan
-  # image (optional): a cover or screenshot, e.g. games/elden-ring.jpg (file goes in public/games/)
+  # image (optional): a thumbnail, e.g. games/elden-ring.svg (file goes in public/games/).
+  #   To use your own picture, upload it to public/games/ and point image at it.
   # note (optional): a short line shown under the name
   games:
     - name: Dota 2
       status: played
-      image: ""
+      image: games/dota-2.svg
     - name: Age of Wonders 4
       status: played
-      image: ""
+      image: games/age-of-wonders-4.svg
     - name: Elden Ring
       status: played
-      image: ""
+      image: games/elden-ring.svg
     - name: Cyberpunk 2077
       status: played
-      image: ""
+      image: games/cyberpunk-2077.svg
     - name: "Clair Obscur: Expedition 33"
       status: played
-      image: ""
+      image: games/expedition-33.svg
     - name: God of War III
       status: played
-      image: ""
+      image: games/god-of-war-3.svg
     - name: God of War (2018)
       status: played
-      image: ""
+      image: games/god-of-war-2018.svg
     - name: Gris
       status: played
-      image: ""
+      image: games/gris.svg
     - name: Undertale
       status: played
-      image: ""
+      image: games/undertale.svg
     - name: Valorant
       status: played
-      image: ""
+      image: games/valorant.svg
     - name: Civilization V
       status: played
-      image: ""
+      image: games/civilization-5.svg
     - name: Civilization VI
       status: played
-      image: ""
+      image: games/civilization-6.svg
   spotify:
     profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp
     playlist: https://open.spotify.com/playlist/37i9dQZEVXgQUspTtxCopb   # paste a playlist link to change the player
