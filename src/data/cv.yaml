@@ -159,10 +159,10 @@ fun:
   # note (optional): a short line shown under the name
   games:
     - name: Dota 2
-      status: played
+      status: playing
       image: games/dota-2.svg
     - name: Age of Wonders 4
-      status: played
+      status: playing
       image: games/age-of-wonders-4.svg
     - name: Elden Ring
       status: played
@@ -194,6 +194,12 @@ fun:
     - name: Civilization VI
       status: played
       image: games/civilization-6.svg
+    - name: Dark Souls III
+      status: plan
+      image: games/dark-souls-3.svg
+    - name: "Sekiro: Shadows Die Twice"
+      status: plan
+      image: games/sekiro.svg
   spotify:
     profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp
     playlist: https://open.spotify.com/playlist/37i9dQZEVXgQUspTtxCopb   # paste a playlist link to change the player
