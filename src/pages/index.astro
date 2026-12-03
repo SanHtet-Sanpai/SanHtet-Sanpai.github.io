@@ -234,6 +234,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
 
         <!-- ================= fun mode ================= -->
         <main class="lo">
+          {fun.greeting && <p class="hello" set:html={fun.greeting} />}
           {games.length > 0 && (
             <section id="games-section">
               <h2>Games</h2>

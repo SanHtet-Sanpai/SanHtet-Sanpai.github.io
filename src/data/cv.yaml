@@ -176,6 +176,9 @@ blog:
 
 # ---------------- fun mode ----------------
 fun:
+  # Greeting shown at the top of the fun tab.
+  greeting: <span class="mm">မင်္ဂလာပါ</span> (Mingalarpar)! This is the non-research side of me.
+
   # Short introductions shown under the Games and Music headings.
   games_intro: I play games to unwind, mostly strategy games and RPGs.
   music_intro: >
