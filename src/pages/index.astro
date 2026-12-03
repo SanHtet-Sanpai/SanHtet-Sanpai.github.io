@@ -228,6 +228,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
           {games.length > 0 && (
             <section id="games-section">
               <h2>Games</h2>
+              {fun.games_intro && <p>{fun.games_intro}</p>}
               <div class="filters" role="group" aria-label="Filter games by status" data-target="games">
                 <button type="button" data-filter="all" aria-pressed="true">All</button>
                 {gameStatuses.map((k) => <button type="button" data-filter={k} aria-pressed="false">{statusLabel[k]}</button>)}
@@ -252,6 +253,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
           {(playlistEmbed || spotify.profile) && (
             <section id="music">
               <h2>Music</h2>
+              {fun.music_intro && <p>{fun.music_intro}</p>}
               {playlistEmbed && (
                 <iframe class="spotify" src={playlistEmbed} title="Spotify playlist" loading="lazy"
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
