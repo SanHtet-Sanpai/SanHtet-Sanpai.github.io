@@ -98,9 +98,9 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         var h = location.hash.slice(1);
         var m = (h === 'fun' || h === 'blog' || h === 'academic') ? h : localStorage.getItem('mode');
         if (m === 'fun') document.documentElement.setAttribute('data-bits', '8');
-        // Light or dark: the visitor's own choice if they made one; otherwise academic and blog are light, fun is dark.
+        // Light or dark: the visitor's own choice if they made one; otherwise light. The same for every tab.
         var t = localStorage.getItem('theme');
-        document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : (m === 'fun' ? 'dark' : 'light'));
+        document.documentElement.setAttribute('data-theme', (t === 'dark') ? 'dark' : 'light');
         if (m === 'blog') document.documentElement.setAttribute('data-view', 'blog');
       } catch (e) {}
     </script>
@@ -393,9 +393,9 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         function storedTheme() {
           try { var t = localStorage.getItem('theme'); return (t === 'light' || t === 'dark') ? t : null; } catch (e) { return null; }
         }
-        // The visitor's choice applies to every tab; with no choice, academic and blog are light and fun is dark.
+        // One light/dark setting for every tab; light until the visitor chooses otherwise.
         function applyTheme() {
-          var t = storedTheme() || (currentView === 'fun' ? 'dark' : 'light');
+          var t = storedTheme() || 'light';
           root.setAttribute('data-theme', t);
           var next = t === 'dark' ? 'light' : 'dark';
           bTheme.textContent = t === 'dark' ? '☀' : '☾';

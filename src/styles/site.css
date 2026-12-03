@@ -32,7 +32,7 @@
   --mark: #12405a;
   --good: #6fd0a0;
 }
-/* Fun mode: pixel fonts, black with gold. (Listed after the academic palettes so it wins.) */
+/* Fun mode, dark: pixel fonts, black with gold. (Listed after the academic palettes so it wins.) */
 :root[data-bits="8"] {
   color-scheme: dark;
   --bg: #0b0b0c;
