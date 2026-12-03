@@ -1,0 +1,177 @@
+# ---------------------------------------------------------------
+# Everything shown on the website lives in this file.
+# Edit it on github.com (pencil icon), commit, and the site
+# rebuilds itself in about a minute.
+#
+# Rules of thumb:
+#   - Keep the indentation (two spaces) exactly as it is.
+#   - Put text in "quotes" if it contains a colon (:).
+#   - Leave a value empty ("") to hide that item.
+# ---------------------------------------------------------------
+
+profile:
+  name: San Htet Aung
+  burmese: စံထက်အောင်
+  say: "SAN – tet – OWNG  [sàɴ tʰɛʔ àʊɴ]"
+  cite_as: S. Aung            # this name is shown in bold in author lists
+  photo: ""                   # e.g. photo.jpg (put the file in the public/ folder)
+  email: sanhtet@unist.ac.kr
+  cv: ""                      # e.g. cv.pdf (put the file in the public/ folder)
+
+links:
+  - label: LinkedIn
+    url: https://linkedin.com/in/san-htet-aung-856b7515a
+  - label: GitHub
+    url: https://github.com/SanHtet-Sanpai
+  # - label: Google Scholar
+  #   url: https://scholar.google.com/...
+
+# Each item is one paragraph. You may use <b>bold</b>, <mark>highlight</mark>
+# and <a href="https://...">links</a>.
+about:
+  - >
+    Hi! I am San Htet Aung <span class="mm">(စံထက်အောင်)</span>. I am a Ph.D. student in
+    Electrical Engineering at <b>UNIST</b> (Ulsan National Institute of Science and Technology),
+    in the Intelligent Computing and Codesign Lab (ICCL), advised by Prof. Jongeun Lee.
+  - >
+    My research sits at the intersection of <b>computer architecture</b> and
+    <b>machine learning</b>: hardware-aware ML algorithms and specialized architectures for
+    efficient AI acceleration.
+    <mark>My recent work focuses on spiking neural networks (SNNs) and neuromorphic computing</mark>,
+    exploring energy-efficient computation through algorithm–architecture co-design.
+
+news:
+  - date: "2026.09"
+    text: Started my Ph.D. at UNIST.
+  - date: "2026.08"
+    text: Completed my M.Sc. at UNIST.
+  - date: "2026"
+    text: One paper was accepted to <b>DATE 2027</b>.
+
+education:
+  - when: 2026.09 – present
+    what: Ph.D. in Electrical Engineering
+    where: UNIST, Ulsan, Republic of Korea
+    notes:
+      - "Intelligent Computing and Codesign Lab (ICCL) · Advisor: Prof. Jongeun Lee"
+  - when: 2024.09 – 2026.08
+    what: M.Sc. in Electrical Engineering
+    where: UNIST, Ulsan, Republic of Korea
+    notes:
+      - "Thesis: <i>AQUA: Preserving Fine-Grained Structured Sparsity under Low-bit Quantization for Neural Networks</i>"
+      - "Advisor: Prof. Jongeun Lee · CGPA 3.93/4.3"
+  - when: 2019.09 – 2023.10
+    what: B.Eng. (Hons.) in Electrical and Electronics Engineering
+    where: Universiti Teknologi PETRONAS, Seri Iskandar, Malaysia
+    notes:
+      - CGPA 3.59/4.0
+
+experience:
+  - when: 2024.09 – present
+    what: Graduate Research Assistant
+    where: ICCL, UNIST, Ulsan, Republic of Korea
+  - when: 2022.01 – 2022.08
+    what: Physical Design Intern
+    where: SkyeChip, Bayan Lepas (Penang), Malaysia
+
+# type decides which filter button the paper appears under.
+# image: a figure from the paper, e.g. papers/flowq.png (file goes in public/papers/).
+# links: any number of label + url pairs.
+# For papers under review, give only a "topic" (no title, no authors).
+publications:
+  - type: Conference
+    title: "Precast: Pre-Instantiation Reasoning for Hardware–Mapping Co-Exploration of DNN Accelerators"
+    authors: H. Jeong, S. Aung, J. Lee
+    venue: DATE 2027
+    year: 2027
+    note: to appear
+    image: ""
+    links: []
+  - type: Conference
+    title: "FlowQ: Fixed-Point Low-Precision Post-Training Quantization Framework for Efficient and Accurate SNN Inference"
+    authors: F. Asim, S. Aung, J. Lee
+    venue: ASP-DAC 2026
+    year: 2026
+    image: ""
+    links: []
+    # links:
+    #   - label: Paper (PDF)
+    #     url: https://...
+  - type: Workshop
+    title: "FlowSpec: A Flexible and Scalable Simulation Framework for Coarse-Grained Spatial Architectures"
+    authors: Y. Kim, H. Kim, E. Cho, S. Aung, J. Lee
+    venue: CGRA4HPCA 2026
+    year: 2026
+    image: ""
+    links: []
+  - type: Under review
+    topic: Accelerating dual-sparse spiking neural networks
+  - type: Under review
+    topic: Quantization formats for diffusion models
+  - type: Under review
+    topic: Training-free hybridization of ANNs and SNNs
+
+teaching:
+  - when: 2025.09 – 2026.01
+    what: Teaching Assistant
+    where: "EE202: Digital Logic and Laboratory, UNIST"
+
+service:
+  - "Reviewer: IEEE Embedded Systems Letters (ESL)"
+  - "Reviewer: Asia and South Pacific Design Automation Conference (ASP-DAC)"
+
+honors:
+  - when: 2026 – 2030
+    text: UNIST Graduate Student Scholarship
+  - when: 2024 – 2026
+    text: UNIST Graduate Student Korea Government Scholarship
+  - when: 2018 – 2023
+    text: PETRONAS Education Sponsorship Program Scholarship
+  - when: "2017"
+    text: <b>National 1st Runner-Up and Myanmar Representative</b>, ASEAN Data Science Explorer
+  - when: "2014"
+    text: <b>National Winner</b>, Samsung Scholarship Quiz Program
+
+skills:
+  - group: Programming
+    items: Python, C/C++, Bash, Perl
+  - group: Hardware & RTL
+    items: Verilog, SystemVerilog, SystemC, HLS, FPGA (Vivado)
+  - group: EDA tools
+    items: Synopsys Design Compiler, PrimeTime, ICC2
+  - group: Machine learning
+    items: PyTorch, Hugging Face Transformers, SpikingJelly
+
+# The total is added up automatically.
+rejections:
+  - venue: DAC
+    count: 2
+  - venue: ICCAD
+    count: 1
+  - venue: AAAI
+    count: 1
+
+# ---------------- fun mode ----------------
+fun:
+  # status is one of: playing, played, plan
+  # image (optional): a cover or screenshot, e.g. games/elden-ring.jpg (file goes in public/games/)
+  # note (optional): a short line shown under the name
+  games:
+    - name: Dota 2
+      status: played
+      image: ""
+    - name: Age of Wonders 4
+      status: played
+      image: ""
+    - name: Elden Ring
+      status: played
+      image: ""
+    - name: Cyberpunk 2077
+      status: played
+      image: ""
+    - name: "Clair Obscur: Expedition 33"
+      status: played
+      image: ""
+  spotify:
+    profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp
+    playlist: ""   # paste a playlist link here to show a player, e.g. https://open.spotify.com/playlist/...

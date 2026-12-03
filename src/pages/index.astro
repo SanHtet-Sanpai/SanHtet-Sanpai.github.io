@@ -1,0 +1,285 @@
+---
+import '../styles/site.css';
+import { cv } from '../lib/cv.js';
+
+const { profile, links = [], about = [], news = [], education = [], experience = [],
+  publications = [], teaching = [], service = [], honors = [], skills = [],
+  rejections = [], fun = {} } = cv;
+
+// Files in public/ are addressed relative to the site's base path.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const asset = (p) => (!p ? null : /^https?:/.test(p) ? p : `${base}/${p.replace(/^\//, '')}`);
+
+const boldMe = (authors) => authors.split(profile.cite_as).join(`<b>${profile.cite_as}</b>`);
+const pubTypes = [...new Set(publications.map((p) => p.type))];
+const totalRejections = rejections.reduce((n, r) => n + r.count, 0);
+
+const statusLabel = { playing: 'Playing now', played: 'Played', plan: 'Plan to play' };
+const statusOrder = Object.keys(statusLabel);
+const games = [...(fun.games ?? [])].sort((a, b) => statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status));
+const gameStatuses = statusOrder.filter((k) => games.some((g) => g.status === k));
+const initials = (name) => name.split(/[\s:]+/).filter(Boolean).slice(0, 3).map((w) => w[0].toUpperCase()).join('');
+const spotify = fun.spotify ?? {};
+const playlistEmbed = spotify.playlist
+  ? spotify.playlist.split('?')[0].replace('open.spotify.com/', 'open.spotify.com/embed/')
+  : null;
+const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name}</title>
+    <meta name="description" content={`${profile.name}: Ph.D. student in Electrical Engineering at UNIST.`} />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Padauk:wght@400;700&family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap" />
+    <script is:inline>
+      // Apply the remembered mode before the page paints.
+      try { if (localStorage.getItem('mode') === 'fun') document.documentElement.setAttribute('data-bits', '8'); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="page" id="page">
+      <header class="bar">
+        <div class="gutter">
+          <div>
+            <h1>{profile.name} {profile.burmese && <span class="mm">({profile.burmese})</span>}</h1>
+            {profile.say && <p class="say">say: {profile.say}</p>}
+          </div>
+          <div class="mode" role="group" aria-label="Mode">
+            <span>mode</span>
+            <button type="button" id="mode-academic" aria-pressed="true">academic</button>
+            <button type="button" id="mode-fun" aria-pressed="false">fun</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="gutter">
+        <!-- ================= academic mode ================= -->
+        <main class="hi">
+          <section id="about">
+            <h2>About Me</h2>
+            <div class="about">
+              <div>
+                {about.map((p) => <p set:html={p} />)}
+                <p>
+                  Know more about me:{' '}
+                  {profile.cv && <><a href={asset(profile.cv)}>CV</a> · </>}
+                  {links.map((l) => <><a href={l.url}>{l.label}</a> · </>)}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                </p>
+              </div>
+              {profile.photo && <img class="photo-img" src={asset(profile.photo)} alt={`Portrait of ${profile.name}`} />}
+            </div>
+          </section>
+
+          {news.length > 0 && (
+            <section id="news">
+              <h2>News</h2>
+              <ul>
+                {news.map((n) => <li>{n.date}: <span set:html={n.text} /></li>)}
+              </ul>
+            </section>
+          )}
+
+          <section id="education">
+            <h2>Education</h2>
+            <ul class="dated">
+              {education.map((e) => (
+                <li>
+                  <span class="when">{e.when}</span>
+                  <span>
+                    <b>{e.what}</b>, {e.where}
+                    {(e.notes ?? []).map((n) => <small set:html={n} />)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="experience">
+            <h2>Experience</h2>
+            <ul class="dated">
+              {experience.map((e) => (
+                <li>
+                  <span class="when">{e.when}</span>
+                  <span><b>{e.what}</b>, {e.where}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="publications">
+            <h2>Publications</h2>
+            <div class="filters" role="group" aria-label="Filter publications by type" data-target="pubs">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              {pubTypes.map((t) => <button type="button" data-filter={t} aria-pressed="false">{t}</button>)}
+            </div>
+            <ul class="pubs" id="pubs">
+              {publications.map((p) => (
+                <li data-type={p.type}>
+                  {p.image
+                    ? <div class="thumb has-img"><img src={asset(p.image)} alt="" loading="lazy" /></div>
+                    : <div class="thumb">{p.venue ?? p.type}</div>}
+                  {p.title ? (
+                    <div>
+                      <div class="t">{p.title}</div>
+                      <div set:html={boldMe(p.authors)} />
+                      <div class="m"><i>{p.venue}</i> · {p.year} · {p.type}{p.note && ` · ${p.note}`}</div>
+                      {(p.links ?? []).length > 0 && (
+                        <div class="l">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</div>
+                      )}
+                    </div>
+                  ) : (
+                    <div>
+                      <div class="t">{p.topic}</div>
+                      <div class="m">Manuscript under review · title withheld</div>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {teaching.length > 0 && (
+            <section id="teaching">
+              <h2>Teaching</h2>
+              <ul class="dated">
+                {teaching.map((e) => (
+                  <li>
+                    <span class="when">{e.when}</span>
+                    <span><b>{e.what}</b>, {e.where}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {service.length > 0 && (
+            <section id="services">
+              <h2>Services</h2>
+              <ul>{service.map((s) => <li>{s}</li>)}</ul>
+            </section>
+          )}
+
+          {honors.length > 0 && (
+            <section id="honors">
+              <h2>Honors and Awards</h2>
+              <ul class="dated">
+                {honors.map((h) => <li><span class="when">{h.when}</span><span set:html={h.text} /></li>)}
+              </ul>
+            </section>
+          )}
+
+          {skills.length > 0 && (
+            <section id="skills">
+              <h2>Skills</h2>
+              <ul class="dated">
+                {skills.map((s) => <li><span class="when">{s.group}</span><span>{s.items}</span></li>)}
+              </ul>
+            </section>
+          )}
+
+          {rejections.length > 0 && (
+            <section id="rejections">
+              <h2>Rejections</h2>
+              <div class="rej">
+                <span class="n">{totalRejections}</span>
+                <ul class="tally">
+                  {rejections.map((r) => <li>{r.venue} <i>{'|'.repeat(r.count)}</i></li>)}
+                </ul>
+              </div>
+              <p class="sub" style="margin-top:.6rem">A growing list of my paper rejections, kept in the open.</p>
+            </section>
+          )}
+        </main>
+
+        <!-- ================= fun mode ================= -->
+        <main class="lo">
+          {games.length > 0 && (
+            <section>
+              <h2>Games</h2>
+              <div class="filters" role="group" aria-label="Filter games by status" data-target="games">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                {gameStatuses.map((k) => <button type="button" data-filter={k} aria-pressed="false">{statusLabel[k]}</button>)}
+              </div>
+              <ul class="games" id="games">
+                {games.map((g) => (
+                  <li data-type={g.status}>
+                    <div class="cover">
+                      {g.image ? <img src={asset(g.image)} alt="" loading="lazy" /> : initials(g.name)}
+                    </div>
+                    <div class="info">
+                      <span class="name">{g.name}</span>
+                      {g.note && <span class="gnote">{g.note}</span>}
+                      <span class={`badge ${g.status}`}>{statusLabel[g.status] ?? g.status}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {(playlistEmbed || spotify.profile) && (
+            <section>
+              <h2>Music</h2>
+              {playlistEmbed && (
+                <iframe class="spotify" src={playlistEmbed} title="Spotify playlist" loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+              )}
+              {spotify.profile && (
+                <p style={playlistEmbed ? 'margin-top:.9rem' : ''}>
+                  Find me on <a href={spotify.profile}>Spotify</a>.
+                </p>
+              )}
+            </section>
+          )}
+        </main>
+      </div>
+
+      <footer>
+        <div class="gutter">
+          Last updated {updated}.
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var page = document.getElementById('page');
+        var bAcademic = document.getElementById('mode-academic');
+        var bFun = document.getElementById('mode-fun');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function setMode(fun, animate) {
+          if (fun) root.setAttribute('data-bits', '8'); else root.removeAttribute('data-bits');
+          bAcademic.setAttribute('aria-pressed', fun ? 'false' : 'true');
+          bFun.setAttribute('aria-pressed', fun ? 'true' : 'false');
+          try { localStorage.setItem('mode', fun ? 'fun' : 'academic'); } catch (e) {}
+          if (animate && !reduce) { page.classList.remove('q'); void page.offsetWidth; page.classList.add('q'); }
+        }
+        bAcademic.addEventListener('click', function () { setMode(false, true); });
+        bFun.addEventListener('click', function () { setMode(true, true); });
+        setMode(root.getAttribute('data-bits') === '8', false);
+
+        document.querySelectorAll('.filters').forEach(function (group) {
+          var list = document.getElementById(group.getAttribute('data-target'));
+          var buttons = group.querySelectorAll('button');
+          buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var f = btn.getAttribute('data-filter');
+              buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
+              Array.prototype.forEach.call(list.children, function (li) {
+                li.hidden = !(f === 'all' || li.getAttribute('data-type') === f);
+              });
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
