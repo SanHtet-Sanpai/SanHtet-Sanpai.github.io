@@ -118,7 +118,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                 <li>
                   <span class="when">{e.when}</span>
                   <span>
-                    <b>{e.what}</b>, {e.where}
+                    <b>{e.what}</b>, <span set:html={e.where} />
                     {(e.notes ?? []).map((n) => <small set:html={n} />)}
                   </span>
                 </li>
@@ -132,7 +132,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
               {experience.map((e) => (
                 <li>
                   <span class="when">{e.when}</span>
-                  <span><b>{e.what}</b>, {e.where}</span>
+                  <span><b>{e.what}</b>, <span set:html={e.where} /></span>
                 </li>
               ))}
             </ul>
@@ -177,7 +177,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                 {teaching.map((e) => (
                   <li>
                     <span class="when">{e.when}</span>
-                    <span><b>{e.what}</b>, {e.where}</span>
+                    <span><b>{e.what}</b>, <span set:html={e.where} /></span>
                   </li>
                 ))}
               </ul>
