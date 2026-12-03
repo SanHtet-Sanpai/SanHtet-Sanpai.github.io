@@ -98,9 +98,9 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         var h = location.hash.slice(1);
         var m = (h === 'fun' || h === 'blog' || h === 'academic') ? h : localStorage.getItem('mode');
         if (m === 'fun') document.documentElement.setAttribute('data-bits', '8');
-        // Light or dark: the visitor's own choice if they made one; otherwise light. The same for every tab.
+        // Light or dark: the visitor's own choice if they made one; otherwise the device setting. The same for every tab.
         var t = localStorage.getItem('theme');
-        document.documentElement.setAttribute('data-theme', (t === 'dark') ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
         if (m === 'blog') document.documentElement.setAttribute('data-view', 'blog');
       } catch (e) {}
     </script>
@@ -395,9 +395,10 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         function storedTheme() {
           try { var t = localStorage.getItem('theme'); return (t === 'light' || t === 'dark') ? t : null; } catch (e) { return null; }
         }
-        // One light/dark setting for every tab; light until the visitor chooses otherwise.
+        // One light/dark setting for every tab; it follows the device setting until the visitor chooses otherwise.
+        var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
         function applyTheme() {
-          var t = storedTheme() || 'light';
+          var t = storedTheme() || (darkQuery && darkQuery.matches ? 'dark' : 'light');
           root.setAttribute('data-theme', t);
           var next = t === 'dark' ? 'light' : 'dark';
           bTheme.textContent = t === 'dark' ? '☀' : '☾';
@@ -411,6 +412,8 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
           applyTheme();
           if (!storedTheme()) { root.setAttribute('data-theme', next); bTheme.textContent = next === 'dark' ? '☀' : '☾'; }
         });
+
+        if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme);
 
         function setMode(view, animate) {
           currentView = view;
