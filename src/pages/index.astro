@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import { cv } from '../lib/cv.js';
+import { buildJourneyMap } from '../lib/journey.js';
 
 const { profile, links = [], about = [], news = [], education = [], experience = [],
   publications = [], teaching = [], service = [], honors = [], skills = [],
@@ -23,6 +24,9 @@ const spotify = fun.spotify ?? {};
 const playlistEmbed = spotify.playlist
   ? spotify.playlist.split('?')[0].replace('open.spotify.com/', 'open.spotify.com/embed/')
   : null;
+const journey = fun.journey ?? [];
+const map = journey.length ? buildJourneyMap(journey) : null;
+const kindLabel = { lived: 'Lived', visited: 'Visited' };
 const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 ---
 <!doctype html>
@@ -235,6 +239,31 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                   Find me on <a href={spotify.profile}>Spotify</a>.
                 </p>
               )}
+            </section>
+          )}
+
+          {map && (
+            <section>
+              <h2>Journey</h2>
+              <div class="journey">
+                <svg class="map" viewBox={`0 0 ${map.width} ${map.height}`} role="img"
+                  aria-label={`Map highlighting ${journey.map((p) => p.country).join(', ')}`}>
+                  <path class="land" d={map.paths.land} />
+                  <path class="visited" d={map.paths.visited} />
+                  <path class="lived" d={map.paths.lived} />
+                </svg>
+                <ul class="places">
+                  {journey.map((p) => (
+                    <li>
+                      <i class={`sw ${p.kind}`}></i>
+                      <span>
+                        <span class="name">{p.country}</span>
+                        <span class="gnote">{[kindLabel[p.kind] ?? p.kind, p.when, p.note].filter(Boolean).join(' · ')}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           )}
         </main>
