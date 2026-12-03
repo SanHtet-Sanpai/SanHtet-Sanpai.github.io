@@ -74,7 +74,8 @@ experience:
 
 # type decides which filter button the paper appears under.
 # links: any number of label + url pairs.
-# For papers under review, give only a "topic" (no title, no authors) and a short "note".
+# For papers under review, give only a "topic" (no title, no authors) and a "note".
+# A note with several lines is animated: the lines are shown one after another, like frames.
 publications:
   - type: Conference
     title: "Precast: Pre-Instantiation Reasoning for Hardware–Mapping Co-Exploration of DNN Accelerators"
@@ -101,13 +102,20 @@ publications:
         url: https://ieeexplore.ieee.org/document/11651922
   - type: Under review
     topic: Accelerating dual-sparse spiking neural networks
-    note: "(-人-)  praying for kind reviewers"
+    note:
+      - "(-人-)  praying for kind reviewers"
+      - "(•人•)  praying for kind reviewers"
   - type: Under review
     topic: Quantization formats for diffusion models
-    note: "(>人<)  please accept"
+    note:
+      - "(>人<)  please accept"
+      - "(>人<)  pleease accept"
+      - "(>人<)  pleeease accept"
   - type: Under review
     topic: Training-free hybridization of ANNs and SNNs
-    note: "m(_ _)m  bowing to the reviewers"
+    note:
+      - "m(_ _)m  bowing to the reviewers"
+      - "m(. .)m  bowing to the reviewers"
 
 teaching:
   - when: 2025.09 – 2026.01
@@ -140,9 +148,11 @@ skills:
   - group: Machine learning
     items: PyTorch, Hugging Face Transformers, SpikingJelly
 
-# The caption and text face shown under the rejection tally.
+# The caption and text face shown under the rejection tally (several lines = animation frames).
 rejections_caption: A tally of the rejections I have received so far.
-rejections_face: "(T_T)  →  (ง •̀_•́)ง  resubmitting"
+rejections_face:
+  - "(T_T)  →  (ง •̀_•́)ง  resubmitting"
+  - "(ToT)  →  (ง •̀_•́)ว  resubmitting"
 
 # The total is added up automatically.
 rejections:

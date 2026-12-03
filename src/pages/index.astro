@@ -49,6 +49,7 @@ const funNav = [
   (playlistEmbed || spotify.profile) && ['music', 'Music'],
   map && ['journey', 'Journey'],
 ].filter(Boolean);
+const frames = (v) => (Array.isArray(v) ? v : [v]);
 const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 ---
 <!doctype html>
@@ -169,7 +170,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                   ) : (
                     <div>
                       <div class="t">{p.topic}</div>
-                      <div class="m face">{p.note ?? 'Title withheld'}</div>
+                      <div class="m face" data-frames={JSON.stringify(frames(p.note ?? 'Title withheld'))}>{frames(p.note ?? 'Title withheld')[0]}</div>
                     </div>
                   )}
                 </li>
@@ -226,7 +227,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                 </ul>
               </div>
               {cv.rejections_caption && <p class="sub" style="margin-top:.6rem">{cv.rejections_caption}</p>}
-              {cv.rejections_face && <p class="sub face">{cv.rejections_face}</p>}
+              {cv.rejections_face && <p class="sub face" data-frames={JSON.stringify(frames(cv.rejections_face))}>{frames(cv.rejections_face)[0]}</p>}
             </section>
           )}
         </main>
@@ -366,6 +367,16 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         bFun.addEventListener('click', function () { setMode('fun', true); });
         bBlog.addEventListener('click', function () { setMode('blog', true); });
         setMode(root.getAttribute('data-bits') === '8' ? 'fun' : root.getAttribute('data-view') === 'blog' ? 'blog' : 'academic', false);
+
+        // Text faces with several frames: flip through them (slower when reduced motion is on).
+        document.querySelectorAll('[data-frames]').forEach(function (el, n) {
+          var fr = JSON.parse(el.getAttribute('data-frames'));
+          if (fr.length < 2) return;
+          var i = 0;
+          setTimeout(function () {
+            setInterval(function () { i = (i + 1) % fr.length; el.textContent = fr[i]; }, reduce ? 2600 : 800);
+          }, n * 230);
+        });
 
         // Blog placeholder: type out the status lines one after another.
         var typer = document.getElementById('typer');
