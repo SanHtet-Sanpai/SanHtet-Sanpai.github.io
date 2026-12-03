@@ -195,4 +195,4 @@ fun:
       image: ""
   spotify:
     profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp
-    playlist: ""   # paste a playlist link here to show a player, e.g. https://open.spotify.com/playlist/...
+    playlist: https://open.spotify.com/playlist/37i9dQZEVXgQUspTtxCopb   # paste a playlist link to change the player
