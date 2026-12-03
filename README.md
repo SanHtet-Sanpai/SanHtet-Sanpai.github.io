@@ -23,7 +23,7 @@ Common edits:
 | Add my CV | Upload it to `public/`, set `profile.cv: cv.pdf` |
 | Add a game | Copy an entry under `fun.games`; set `status` to `playing`, `played` or `plan` |
 | Add a game cover | Upload the image to `public/games/`, set `image: games/name.jpg` |
-| Add a place to the map | Add a `- country: ...` entry under `fun.journey` with `kind: living`, `lived` or `visited` |
+| Add a place to the map | Add a `- country: ...` entry under `fun.journey` with `kind: home`, `current` or `visited` |
 | Show a Spotify player | Paste a playlist link into `fun.spotify.playlist` |
 
 ## Where things are

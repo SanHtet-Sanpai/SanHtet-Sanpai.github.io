@@ -209,25 +209,21 @@ fun:
     profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp
     playlist: https://open.spotify.com/playlist/37i9dQZEVXgQUspTtxCopb   # paste a playlist link to change the player
 
-  # Places on the journey map. kind is "living" (green), "lived" or "visited".
+  # Places on the journey map. kind is one of:
+  #   home     - where you are from
+  #   current  - where you are based now
+  #   visited  - places you have lived in or visited
   # country must be the English country name (e.g. South Korea, Japan, United States of America).
-  # when and note are optional. The map redraws itself to fit whatever is listed.
+  # The map redraws itself to fit whatever is listed.
   journey:
     - country: Myanmar
-      kind: lived
-      note: Home
-    - country: Malaysia
-      kind: lived
-      when: 2019 – 2023
-      note: B.Eng. at UTP, internship in Penang
-    - country: Thailand
-      kind: lived
-      when: 2023 – 2024
-      note: Six months before moving to Korea
+      kind: home
     - country: South Korea
-      kind: living
-      when: 2024.08 – now
-      note: M.Sc. and Ph.D. at UNIST
+      kind: current
+    - country: Malaysia
+      kind: visited
+    - country: Thailand
+      kind: visited
     - country: Indonesia
       kind: visited
     - country: Australia

@@ -28,7 +28,7 @@ export function buildJourneyMap(places, pad = 3) {
     .map((c) => ({ c, b: geoBounds(c) }))
     .filter(({ b }) => b[0][0] > b[1][0] || !(b[1][0] < west || b[0][0] > east || b[1][1] < south || b[0][1] > north));
 
-  const paths = { land: '', visited: '', lived: '', living: '' };
+  const paths = { land: '', visited: '', home: '', current: '' };
   const dot = 0.78;
   for (let lat = north; lat > south; lat--) {
     for (let lon = west; lon < east; lon++) {

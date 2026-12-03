@@ -26,7 +26,10 @@ const playlistEmbed = spotify.playlist
   : null;
 const journey = fun.journey ?? [];
 const map = journey.length ? buildJourneyMap(journey) : null;
-const kindLabel = { living: 'Living', lived: 'Lived', visited: 'Visited' };
+const kindLabel = { home: 'Home', current: 'Currently based in', visited: 'Lived in or visited' };
+const journeyGroups = Object.keys(kindLabel)
+  .map((kind) => ({ kind, label: kindLabel[kind], places: journey.filter((p) => p.kind === kind).map((p) => p.country) }))
+  .filter((g) => g.places.length);
 const academicNav = [
   ['about', 'About'],
   news.length && ['news', 'News'],
@@ -274,16 +277,16 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                   aria-label={`Map highlighting ${journey.map((p) => p.country).join(', ')}`}>
                   <path class="land" d={map.paths.land} />
                   <path class="visited" d={map.paths.visited} />
-                  <path class="lived" d={map.paths.lived} />
-                  <path class="living" d={map.paths.living} />
+                  <path class="home" d={map.paths.home} />
+                  <path class="current" d={map.paths.current} />
                 </svg>
                 <ul class="places">
-                  {journey.map((p) => (
+                  {journeyGroups.map((g) => (
                     <li>
-                      <i class={`sw ${p.kind}`}></i>
+                      <i class={`sw ${g.kind}`}></i>
                       <span>
-                        <span class="name">{p.country}</span>
-                        <span class="gnote">{[kindLabel[p.kind] ?? p.kind, p.when, p.note].filter(Boolean).join(' · ')}</span>
+                        <span class="gnote">{g.label}</span>
+                        <span class="name">{g.places.join(', ')}</span>
                       </span>
                     </li>
                   ))}
