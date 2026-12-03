@@ -140,6 +140,10 @@ skills:
   - group: Machine learning
     items: PyTorch, Hugging Face Transformers, SpikingJelly
 
+# The caption and text face shown under the rejection tally.
+rejections_caption: A tally of the rejections I have received so far.
+rejections_face: "(T_T)  →  (ง •̀_•́)ง  resubmitting"
+
 # The total is added up automatically.
 rejections:
   - venue: DAC

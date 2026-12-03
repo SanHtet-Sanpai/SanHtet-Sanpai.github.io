@@ -225,7 +225,8 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                   {rejections.map((r) => <li>{r.venue} <i>{'|'.repeat(r.count)}</i></li>)}
                 </ul>
               </div>
-              <p class="sub" style="margin-top:.6rem">A tally of the rejections I have received so far.</p>
+              {cv.rejections_caption && <p class="sub" style="margin-top:.6rem">{cv.rejections_caption}</p>}
+              {cv.rejections_face && <p class="sub face">{cv.rejections_face}</p>}
             </section>
           )}
         </main>
