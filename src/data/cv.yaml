@@ -213,6 +213,7 @@ fun:
       status: plan
       image: games/sekiro.svg
   # Favourite TV shows. image works the same way as for games (files go in public/shows/).
+  shows_intro: Just a few of my favourites.
   shows:
     - name: One Piece
       image: shows/one-piece.svg
