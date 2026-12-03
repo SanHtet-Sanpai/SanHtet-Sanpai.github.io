@@ -20,6 +20,7 @@ const statusOrder = Object.keys(statusLabel);
 const games = [...(fun.games ?? [])].sort((a, b) => statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status));
 const gameStatuses = statusOrder.filter((k) => games.some((g) => g.status === k));
 const initials = (name) => name.split(/[\s:]+/).filter(Boolean).slice(0, 3).map((w) => w[0].toUpperCase()).join('');
+const shows = fun.shows ?? [];
 const spotify = fun.spotify ?? {};
 const playlistEmbed = spotify.playlist
   ? spotify.playlist.split('?')[0].replace('open.spotify.com/', 'open.spotify.com/embed/')
@@ -44,6 +45,7 @@ const academicNav = [
 ].filter(Boolean);
 const funNav = [
   games.length && ['games-section', 'Games'],
+  shows.length && ['shows', 'TV Shows'],
   (playlistEmbed || spotify.profile) && ['music', 'Music'],
   map && ['journey', 'Journey'],
 ].filter(Boolean);
@@ -248,6 +250,26 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
                       <span class="name">{g.name}</span>
                       {g.note && <span class="gnote">{g.note}</span>}
                       <span class={`badge ${g.status}`}>{statusLabel[g.status] ?? g.status}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {shows.length > 0 && (
+            <section id="shows">
+              <h2>TV Shows</h2>
+              {fun.shows_intro && <p>{fun.shows_intro}</p>}
+              <ul class="games">
+                {shows.map((s) => (
+                  <li>
+                    <div class="cover">
+                      {s.image ? <img src={asset(s.image)} alt="" loading="lazy" /> : initials(s.name)}
+                    </div>
+                    <div class="info">
+                      <span class="name">{s.name}</span>
+                      {s.note && <span class="gnote">{s.note}</span>}
                     </div>
                   </li>
                 ))}

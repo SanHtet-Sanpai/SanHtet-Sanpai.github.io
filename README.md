@@ -21,6 +21,7 @@ Common edits:
 | Add my photo | Upload it to `public/`, set `profile.photo: photo.jpg` |
 | Add my CV | Upload it to `public/`, set `profile.cv: cv.pdf` |
 | Add a game | Copy an entry under `fun.games`; set `status` to `playing`, `played` or `plan` |
+| Add a TV show | Add a `- name: ...` entry under `fun.shows` |
 | Add a game cover | Upload the image to `public/games/`, set `image: games/name.jpg` |
 | Add a place to the map | Add a `- country: ...` entry under `fun.journey` with `kind: home`, `current` or `visited` |
 | Show a Spotify player | Paste a playlist link into `fun.spotify.playlist` |

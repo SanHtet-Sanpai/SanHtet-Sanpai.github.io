@@ -212,6 +212,23 @@ fun:
     - name: "Sekiro: Shadows Die Twice"
       status: plan
       image: games/sekiro.svg
+  # Favourite TV shows. image works the same way as for games (files go in public/shows/).
+  shows:
+    - name: One Piece
+      image: shows/one-piece.svg
+    - name: "Frieren: Beyond Journey's End"
+      image: shows/frieren.svg
+    - name: Game of Thrones
+      image: shows/game-of-thrones.svg
+    - name: House of the Dragon
+      image: shows/house-of-the-dragon.svg
+    - name: House of Cards
+      image: shows/house-of-cards.svg
+    - name: Arcane
+      image: shows/arcane.svg
+    - name: "Cyberpunk: Edgerunners"
+      image: shows/edgerunners.svg
+
   spotify:
     profile: https://open.spotify.com/user/2xumwdr4vf7v1dkxah85cv4yp
     playlist: https://open.spotify.com/playlist/37i9dQZEVXgQUspTtxCopb   # paste a playlist link to change the player
