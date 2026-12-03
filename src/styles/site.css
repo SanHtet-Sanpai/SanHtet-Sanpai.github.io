@@ -213,3 +213,13 @@ section { scroll-margin-top: 1rem; }
 }
 
 .bar { border-bottom-color: var(--sky); }
+
+/* blog tab (uses the academic colours) */
+.blogv { display: none; }
+:root[data-view="blog"] .blogv { display: block; }
+:root[data-view="blog"] main.hi, :root[data-view="blog"] .toc { display: none; }
+.typer { white-space: pre-wrap; min-height: 1.65em; }
+.caret { display: inline-block; width: .55em; height: 1.05em; margin-left: .15em; vertical-align: text-bottom; background: var(--sky); animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+@media (min-width: 62rem) { .layout .content { grid-column: 2; } }

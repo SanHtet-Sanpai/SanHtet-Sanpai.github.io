@@ -150,6 +150,17 @@ rejections:
   - venue: AAAI
     count: 1
 
+# ---------------- blog tab ----------------
+# Shown while there are no posts yet. "status" lines are typed out one after another.
+blog:
+  intro: >
+    Coming later. I'm adding this tab to make myself write, about technical things and
+    personal ones. There is nothing here yet.
+  status:
+    - "φ(. . )  thinking of a first post..."
+    - "(-ω-) zzZ  got distracted by Dota"
+    - "(ง •̀_•́)ง  ok, tomorrow for sure"
+
 # ---------------- fun mode ----------------
 fun:
   # Short introductions shown under the Games and Music headings.

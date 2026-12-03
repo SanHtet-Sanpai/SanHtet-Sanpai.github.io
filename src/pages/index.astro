@@ -5,7 +5,7 @@ import { buildJourneyMap } from '../lib/journey.js';
 
 const { profile, links = [], about = [], news = [], education = [], experience = [],
   publications = [], teaching = [], service = [], honors = [], skills = [],
-  rejections = [], fun = {} } = cv;
+  rejections = [], fun = {}, blog = {} } = cv;
 
 // Files in public/ are addressed relative to the site's base path.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -62,7 +62,11 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Padauk:wght@400;700&family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap" />
     <script is:inline>
       // Apply the remembered mode before the page paints.
-      try { if (localStorage.getItem('mode') === 'fun') document.documentElement.setAttribute('data-bits', '8'); } catch (e) {}
+      try {
+        var m = localStorage.getItem('mode');
+        if (m === 'fun') document.documentElement.setAttribute('data-bits', '8');
+        if (m === 'blog') document.documentElement.setAttribute('data-view', 'blog');
+      } catch (e) {}
     </script>
   </head>
   <body>
@@ -74,9 +78,9 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             {profile.say && <p class="say">say: {profile.say}</p>}
           </div>
           <div class="mode" role="group" aria-label="Mode">
-            <span>mode</span>
             <button type="button" id="mode-academic" aria-pressed="true">academic</button>
             <button type="button" id="mode-fun" aria-pressed="false">fun</button>
+            <button type="button" id="mode-blog" aria-pressed="false">blog</button>
           </div>
         </div>
       </header>
@@ -295,6 +299,18 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             </section>
           )}
         </main>
+
+        <!-- ================= blog tab ================= -->
+        <main class="blogv">
+          <section id="blog">
+            <h2>Blog</h2>
+            <div class="rej">
+              <span class="total"><span class="n">0</span> posts</span>
+              <span class="typer" aria-hidden="true" data-lines={JSON.stringify(blog.status ?? [])}><span id="typer">{(blog.status ?? [])[0]}</span><span class="caret"></span></span>
+            </div>
+            {blog.intro && <p style="margin-top:1rem">{blog.intro}</p>}
+          </section>
+        </main>
         </div>
       </div>
 
@@ -311,18 +327,40 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         var page = document.getElementById('page');
         var bAcademic = document.getElementById('mode-academic');
         var bFun = document.getElementById('mode-fun');
+        var bBlog = document.getElementById('mode-blog');
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function setMode(fun, animate) {
-          if (fun) root.setAttribute('data-bits', '8'); else root.removeAttribute('data-bits');
-          bAcademic.setAttribute('aria-pressed', fun ? 'false' : 'true');
-          bFun.setAttribute('aria-pressed', fun ? 'true' : 'false');
-          try { localStorage.setItem('mode', fun ? 'fun' : 'academic'); } catch (e) {}
+        // view is 'academic', 'fun' or 'blog'
+        function setMode(view, animate) {
+          if (view === 'fun') root.setAttribute('data-bits', '8'); else root.removeAttribute('data-bits');
+          if (view === 'blog') root.setAttribute('data-view', 'blog'); else root.removeAttribute('data-view');
+          bAcademic.setAttribute('aria-pressed', view === 'academic' ? 'true' : 'false');
+          bFun.setAttribute('aria-pressed', view === 'fun' ? 'true' : 'false');
+          bBlog.setAttribute('aria-pressed', view === 'blog' ? 'true' : 'false');
+          try { localStorage.setItem('mode', view); } catch (e) {}
           if (animate && !reduce) { page.classList.remove('q'); void page.offsetWidth; page.classList.add('q'); }
+          if (animate) window.scrollTo(0, 0);
         }
-        bAcademic.addEventListener('click', function () { setMode(false, true); });
-        bFun.addEventListener('click', function () { setMode(true, true); });
-        setMode(root.getAttribute('data-bits') === '8', false);
+        bAcademic.addEventListener('click', function () { setMode('academic', true); });
+        bFun.addEventListener('click', function () { setMode('fun', true); });
+        bBlog.addEventListener('click', function () { setMode('blog', true); });
+        setMode(root.getAttribute('data-bits') === '8' ? 'fun' : root.getAttribute('data-view') === 'blog' ? 'blog' : 'academic', false);
+
+        // Blog placeholder: type out the status lines one after another.
+        var typer = document.getElementById('typer');
+        var lines = JSON.parse(typer.parentNode.getAttribute('data-lines') || '[]');
+        if (!reduce && lines.length) {
+          var li = 0, ci = 0, erasing = false;
+          (function tick() {
+            var line = Array.from(lines[li]);
+            typer.textContent = line.slice(0, ci).join('');
+            var wait = 55;
+            if (!erasing && ci === line.length) { erasing = true; wait = 2200; }
+            else if (erasing && ci === 0) { erasing = false; li = (li + 1) % lines.length; wait = 400; }
+            else { ci += erasing ? -1 : 1; if (erasing) wait = 22; }
+            setTimeout(tick, wait);
+          })();
+        }
 
         document.querySelectorAll('.filters').forEach(function (group) {
           var list = document.getElementById(group.getAttribute('data-target'));
@@ -351,6 +389,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         window.addEventListener('scroll', spy, { passive: true });
         bAcademic.addEventListener('click', spy);
         bFun.addEventListener('click', spy);
+        bBlog.addEventListener('click', spy);
         spy();
       })();
     </script>
