@@ -132,6 +132,9 @@ li:last-child { margin-bottom: 0; }
 }
 .filters button:hover { border-color: var(--muted); }
 .filters button[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--on-sky); }
+/* The filter script hides rows with the hidden attribute; the display: grid / flex on
+   .pubs li and .games li would otherwise override it and keep every row visible. */
+.pubs li[hidden], .games li[hidden] { display: none; }
 .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
 .pubs li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: .1rem 1rem; margin: 0; align-items: start; }
 .pv { color: var(--muted); }
