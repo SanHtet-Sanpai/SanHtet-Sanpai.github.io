@@ -531,7 +531,7 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
             if (row.scrollWidth > row.clientWidth) {
               var l = current.offsetLeft - row.offsetLeft, r = l + current.offsetWidth;
               if (l < row.scrollLeft) row.scrollLeft = l - 16;
-              else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth + 16;
+              else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth + 48; // more room on the right, which fades out
             }
           }
         }
