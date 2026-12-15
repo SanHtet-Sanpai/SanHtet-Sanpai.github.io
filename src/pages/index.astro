@@ -509,13 +509,24 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         var tocLinks = document.querySelectorAll('.toc a');
         function spy() {
           var current = null;
+          var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
           tocLinks.forEach(function (a) {
             var sec = document.getElementById(a.getAttribute('href').slice(1));
-            if (sec && sec.offsetParent !== null && sec.getBoundingClientRect().top <= 140) current = a;
+            if (!sec || sec.offsetParent === null) return;
+            // At the very bottom the last sections can never reach the top of the screen, so mark the last one.
+            if (atBottom || sec.getBoundingClientRect().top <= 140) current = a;
           });
+          // ...unless a menu link just sent the reader to a section that is on screen.
+          if (atBottom) {
+            var picked = document.querySelector('.toc a[href="' + location.hash + '"]');
+            var target = picked && document.getElementById(location.hash.slice(1));
+            if (target && target.offsetParent !== null && target.getBoundingClientRect().top < window.innerHeight) current = picked;
+          }
           tocLinks.forEach(function (a) { a.classList.toggle('on', a === current); });
         }
         window.addEventListener('scroll', spy, { passive: true });
+        window.addEventListener('scrollend', spy);
+        window.addEventListener('hashchange', spy);
         bAcademic.addEventListener('click', spy);
         bFun.addEventListener('click', spy);
         bBlog.addEventListener('click', spy);
