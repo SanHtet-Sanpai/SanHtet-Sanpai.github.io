@@ -68,6 +68,7 @@ const person = {
 const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 // Private visitor counter: on only when a GoatCounter code is set in cv.yaml.
 const goatcounter = (cv.goatcounter ?? '').trim();
+const googleVerification = (cv.google_site_verification ?? '').trim();
 ---
 <!doctype html>
 <html lang="en">
@@ -106,6 +107,7 @@ const goatcounter = (cv.goatcounter ?? '').trim();
         if (m === 'blog') document.documentElement.setAttribute('data-view', 'blog');
       } catch (e) {}
     </script>
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {goatcounter && (
       <script is:inline data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>
     )}

@@ -27,6 +27,10 @@ profile:
 # on, or leave it empty to turn it off.
 goatcounter: "sanhtet"
 
+# Google Search Console verification. Paste only the code from Google's tag
+# <meta name="google-site-verification" content="THIS-PART" /> between the quotes.
+google_site_verification: ""
+
 links:
   - label: Google Scholar
     url: https://scholar.google.com/citations?user=Owkep74AAAAJ
