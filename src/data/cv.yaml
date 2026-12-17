@@ -22,6 +22,11 @@ profile:
     Ph.D. student in Electrical Engineering at UNIST, working on computer architecture and
     machine learning: spiking neural networks, neuromorphic computing and AI accelerators.
 
+# Private visitor counter (GoatCounter). Nothing is shown on the site; the numbers are on
+# your dashboard at https://CODE.goatcounter.com. Put your code between the quotes to turn it
+# on, or leave it empty to turn it off.
+goatcounter: "sanhtet"
+
 links:
   - label: Google Scholar
     url: https://scholar.google.com/citations?user=Owkep74AAAAJ

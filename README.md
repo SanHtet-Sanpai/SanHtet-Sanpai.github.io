@@ -31,6 +31,13 @@ Common edits:
 Add `#fun`, `#blog` or `#academic` to the address to open that tab directly, for example
 `https://sanhtet-sanpai.github.io/#fun`. A section link such as `#publications` also works.
 
+## Visitor counter
+
+Visits are counted privately by GoatCounter; nothing is shown on the site. See the numbers at
+https://sanhtet.goatcounter.com. To stop counting, set `goatcounter: ""` in `src/data/cv.yaml`.
+To keep your own visits out of the count, open the site once in each of your browsers with
+`#toggle-goatcounter` at the end of the address.
+
 ## Where things are
 
 - `src/data/cv.yaml`: all content

@@ -66,6 +66,8 @@ const person = {
   sameAs: links.map((l) => l.url),
 };
 const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+// Private visitor counter: on only when a GoatCounter code is set in cv.yaml.
+const goatcounter = (cv.goatcounter ?? '').trim();
 ---
 <!doctype html>
 <html lang="en">
@@ -104,6 +106,9 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
         if (m === 'blog') document.documentElement.setAttribute('data-view', 'blog');
       } catch (e) {}
     </script>
+    {goatcounter && (
+      <script is:inline data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>
+    )}
   </head>
   <body>
     <div class="page" id="page">

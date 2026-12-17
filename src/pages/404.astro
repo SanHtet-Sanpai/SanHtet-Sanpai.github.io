@@ -3,6 +3,7 @@ import '../styles/site.css';
 import { cv } from '../lib/cv.js';
 
 const { profile } = cv;
+const goatcounter = (cv.goatcounter ?? '').trim();
 const home = import.meta.env.BASE_URL;
 const frames = [
   '(・_・ ?)   this page does not exist',
@@ -26,6 +27,9 @@ const frames = [
         if (dark) document.documentElement.setAttribute('data-theme', 'dark');
       } catch (e) {}
     </script>
+    {goatcounter && (
+      <script is:inline data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>
+    )}
   </head>
   <body>
     <div class="page">
