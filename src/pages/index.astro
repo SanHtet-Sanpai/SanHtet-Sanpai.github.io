@@ -13,6 +13,10 @@ const asset = (p) => (!p ? null : /^https?:/.test(p) ? p : `${base}/${p.replace(
 
 const boldMe = (authors) => authors.split(profile.cite_as).join(`<b>${profile.cite_as}</b>`);
 const pubTypes = [...new Set(publications.map((p) => p.type))];
+// Topic tags, most-used first (ties keep the order they first appear in).
+const tagCount = new Map();
+publications.forEach((p) => (p.tags ?? []).forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
+const pubTags = [...tagCount.keys()].sort((a, b) => tagCount.get(b) - tagCount.get(a));
 const totalRejections = rejections.reduce((n, r) => n + r.count, 0);
 
 const statusLabel = { playing: 'Playing now', played: 'Played', plan: 'Plan to play' };
@@ -191,19 +195,33 @@ const googleVerification = (cv.google_site_verification ?? '').trim();
 
           <section id="publications">
             <h2>Publications</h2>
-            <div class="filters" role="group" aria-label="Filter publications by type" data-target="pubs">
-              <button type="button" data-filter="all" aria-pressed="true">All</button>
-              {pubTypes.map((t) => <button type="button" data-filter={t} aria-pressed="false">{t}</button>)}
+            <div class="filter-rows">
+              <div class="filters" role="group" aria-label="Filter publications by type" data-target="pubs" data-key="type">
+                <span class="flabel">Type</span>
+                <span class="chips">
+                  <button type="button" data-filter="all" aria-pressed="true">All</button>
+                  {pubTypes.map((t) => <button type="button" data-filter={t} aria-pressed="false">{t}</button>)}
+                </span>
+              </div>
+              {pubTags.length > 0 && (
+                <div class="filters" role="group" aria-label="Filter publications by topic" data-target="pubs" data-key="tags">
+                  <span class="flabel">Topic</span>
+                  <span class="chips">
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    {pubTags.map((t) => <button type="button" data-filter={t} aria-pressed="false">{t}</button>)}
+                  </span>
+                </div>
+              )}
             </div>
             <ul class="pubs" id="pubs">
               {publications.map((p) => (
-                <li data-type={p.type}>
-                  <div class="pv">{p.venue ?? p.type}{p.title && p.note && <small>{p.note}</small>}</div>
+                <li data-type={p.type} data-tags={(p.tags ?? []).join('|')}>
+                  <div class="pv">{p.venue ? <b>{p.venue}</b> : p.type}{p.title && p.note && <small>{p.note}</small>}</div>
                   {p.title ? (
                     <div>
                       <div class="t">{p.title}</div>
                       <div set:html={boldMe(p.authors)} />
-                      <div class="m">{p.type}</div>
+                      <div class="m">{[p.type, ...(p.tags ?? [])].join(' · ')}</div>
                       {(p.links ?? []).length > 0 && (
                         <div class="l">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</div>
                       )}
@@ -211,12 +229,14 @@ const googleVerification = (cv.google_site_verification ?? '').trim();
                   ) : (
                     <div>
                       <div class="t">{p.topic}</div>
+                      {(p.tags ?? []).length > 0 && <div class="m">{p.tags.join(' · ')}</div>}
                       <div class="m face" data-frames={JSON.stringify(frames(p.note ?? 'Title withheld'))}>{frames(p.note ?? 'Title withheld')[0]}</div>
                     </div>
                   )}
                 </li>
               ))}
             </ul>
+            <p class="m nomatch" id="pubs-none" hidden>No papers match both filters yet.</p>
           </section>
 
           {teaching.length > 0 && (
@@ -491,16 +511,37 @@ const googleVerification = (cv.google_site_verification ?? '').trim();
           setInterval(function () { ri = (ri + 1) % lines.length; typer.textContent = lines[ri]; }, 4000);
         }
 
+        // Filter rows that target the same list combine: a row is shown only if it
+        // matches every row's choice. data-key names the li attribute to match
+        // (data-type by default); data-tags holds several values split by '|'.
+        var active = {};
+        function applyFilters(listId) {
+          var list = document.getElementById(listId);
+          var shown = 0;
+          Array.prototype.forEach.call(list.children, function (li) {
+            var ok = Object.keys(active[listId]).every(function (key) {
+              var f = active[listId][key];
+              if (f === 'all') return true;
+              var v = li.getAttribute('data-' + key) || '';
+              return key === 'tags' ? v.split('|').indexOf(f) !== -1 : v === f;
+            });
+            li.hidden = !ok;
+            if (ok) shown++;
+          });
+          var none = document.getElementById(listId + '-none');
+          if (none) none.hidden = shown > 0;
+        }
         document.querySelectorAll('.filters').forEach(function (group) {
-          var list = document.getElementById(group.getAttribute('data-target'));
+          var listId = group.getAttribute('data-target');
+          var key = group.getAttribute('data-key') || 'type';
+          active[listId] = active[listId] || {};
+          active[listId][key] = 'all';
           var buttons = group.querySelectorAll('button');
           buttons.forEach(function (btn) {
             btn.addEventListener('click', function () {
-              var f = btn.getAttribute('data-filter');
               buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
-              Array.prototype.forEach.call(list.children, function (li) {
-                li.hidden = !(f === 'all' || li.getAttribute('data-type') === f);
-              });
+              active[listId][key] = btn.getAttribute('data-filter');
+              applyFilters(listId);
             });
           });
         });

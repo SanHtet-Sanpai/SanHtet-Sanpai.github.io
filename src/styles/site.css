@@ -145,6 +145,11 @@ li:last-child { margin-bottom: 0; }
   border: 1px solid var(--rule); border-radius: 999px; padding: .15rem .75rem;
 }
 .filters button:hover { border-color: var(--muted); }
+.filter-rows { margin-bottom: 1.1rem; display: grid; gap: .5rem; }
+.filter-rows .filters { margin-bottom: 0; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: baseline; }
+.filter-rows .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.flabel { color: var(--muted); font-size: .85rem; }
+.nomatch[hidden] { display: none; }
 .filters button[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--on-sky); }
 /* The filter script hides rows with the hidden attribute; the display: grid / flex on
    .pubs li and .games li would otherwise override it and keep every row visible. */
@@ -152,6 +157,7 @@ li:last-child { margin-bottom: 0; }
 .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
 .pubs li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: .1rem 1rem; margin: 0; align-items: start; }
 .pv { color: var(--muted); }
+.pv b { color: var(--fg); font-weight: 700; }
 .pv small { display: block; font-size: inherit; }
 .pubs .t { font-weight: 600; line-height: 1.45; text-wrap: pretty; }
 .pubs .m { color: var(--muted); }

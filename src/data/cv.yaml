@@ -93,6 +93,7 @@ experience:
 
 # type decides which filter button the paper appears under.
 # links: any number of label + url pairs.
+# tags: research topics; each tag becomes a topic filter button (most-used first).
 # For papers under review, give only a "topic" (no title, no authors) and a "note".
 # A note with several lines is animated: the lines are shown one after another, like frames.
 publications:
@@ -100,6 +101,7 @@ publications:
     title: "Prefix-Point: An Adaptive Non-Uniform Format for Diffusion Model Quantization"
     authors: F. Asim, S. Aung, H. Sim, J. Lee
     venue: ICLR 2027
+    tags: [Quantization, Diffusion models]
     year: 2027
     note: to appear
     links: []
@@ -107,6 +109,7 @@ publications:
     title: "Precast: Pre-Instantiation Reasoning for Hardware–Mapping Co-Exploration of DNN Accelerators"
     authors: H. Jeong, S. Aung, J. Lee
     venue: DATE 2027
+    tags: [Accelerators, Design-space exploration]
     year: 2027
     note: to appear
     links: []
@@ -114,6 +117,7 @@ publications:
     title: "FlowQ: Fixed-Point Low-Precision Post-Training Quantization Framework for Efficient and Accurate SNN Inference"
     authors: F. Asim, S. Aung, J. Lee
     venue: ASP-DAC 2026
+    tags: [Quantization, Spiking neural networks]
     year: 2026
     links:
       - label: Paper (IEEE Xplore)
@@ -122,17 +126,20 @@ publications:
     title: "FlowSpec: A Flexible and Scalable Simulation Framework for Coarse-Grained Spatial Architectures"
     authors: Y. Kim, H. Kim, E. Cho, S. Aung, J. Lee
     venue: CGRA4HPCA 2026
+    tags: [Accelerators, Design-space exploration]
     year: 2026
     links:
       - label: Paper (IEEE Xplore)
         url: https://ieeexplore.ieee.org/document/11651922
   - type: Under review
     topic: Accelerating dual-sparse spiking neural networks
+    tags: [Spiking neural networks, Accelerators]
     note:
       - "(-人-)  praying for kind reviewers"
       - "(•人•)  praying for kind reviewers"
   - type: Under review
     topic: Training-free hybridization of ANNs and SNNs
+    tags: [Spiking neural networks]
     note:
       - "m(_ _)m  bowing to the reviewers"
       - "m(. .)m  bowing to the reviewers"
