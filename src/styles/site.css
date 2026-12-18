@@ -136,6 +136,11 @@ li:last-child { margin-bottom: 0; }
 .dated li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: .1rem 1rem; margin: 0; }
 .dated .when { color: var(--muted); }
 .dated small, .sub { display: block; color: var(--muted); font-size: inherit; }
+/* education / experience: title, then place, then notes, each on its own line */
+.dated:has(.entry) { gap: 1.1rem; }
+.dated .entry { display: grid; gap: .1rem; }
+.dated .entry b { line-height: 1.45; text-wrap: pretty; }
+.dated .where { text-wrap: pretty; }
 .venue { font-weight: 600; }
 
 /* publications: filter chips, then venue on the left and title / authors / links on the right */

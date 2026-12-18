@@ -172,8 +172,9 @@ const googleVerification = (cv.google_site_verification ?? '').trim();
               {education.map((e) => (
                 <li>
                   <span class="when">{e.when}</span>
-                  <span>
-                    <b>{e.what}</b>, <span set:html={e.where} />
+                  <span class="entry">
+                    <b>{e.what}</b>
+                    <span class="where" set:html={e.where} />
                     {(e.notes ?? []).map((n) => <small set:html={n} />)}
                   </span>
                 </li>
@@ -187,7 +188,7 @@ const googleVerification = (cv.google_site_verification ?? '').trim();
               {experience.map((e) => (
                 <li>
                   <span class="when">{e.when}</span>
-                  <span><b>{e.what}</b>, <span set:html={e.where} /></span>
+                  <span class="entry"><b>{e.what}</b><span class="where" set:html={e.where} /></span>
                 </li>
               ))}
             </ul>
@@ -246,7 +247,7 @@ const googleVerification = (cv.google_site_verification ?? '').trim();
                 {teaching.map((e) => (
                   <li>
                     <span class="when">{e.when}</span>
-                    <span><b>{e.what}</b>, <span set:html={e.where} /></span>
+                    <span class="entry"><b>{e.what}</b><span class="where" set:html={e.where} /></span>
                   </li>
                 ))}
               </ul>
